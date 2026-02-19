@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P4SK PUSAT | Portal Resmi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #004d26; --gold: #c5a059; --text: #1a1a1a; --light: #fdfdfd; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--text); min-height: 100vh; position: relative; overflow-x: hidden; }
+
+        /* Background Logo */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('LOGO.JPG') no-repeat center; background-size: 300px; opacity: 0.08; z-index: -1;
+        }
+
+        /* Marquee */
+        .marquee-top {
+            background: var(--primary); color: var(--gold); padding: 10px 0; 
+            font-size: 11px; font-weight: 600; border-bottom: 2px solid var(--gold);
+            position: fixed; width: 100%; top: 0; z-index: 2000;
+        }
+
+        /* Navigasi */
+        nav {
+            padding: 10px 2%; display: flex; justify-content: center; gap: 5px;
+            background: rgba(255, 255, 255, 0.98); position: fixed;
+            top: 38px; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); flex-wrap: wrap;
+        }
+        nav a { 
+            text-decoration: none; color: var(--text); font-size: 10px; font-weight: 700; 
+            text-transform: uppercase; cursor: pointer; padding: 8px 10px; transition: 0.3s;
+            border-radius: 5px;
+        }
+        nav a.active { background: var(--primary); color: var(--gold); }
+
+        .main-content { margin-top: 150px; padding: 20px 5%; flex: 1; }
+        .page-section { display: none; animation: fadeIn 0.4s ease forwards; }
+        .page-section.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); margin-bottom: 20px;
+        }
+
+        /* Imsakiyah */
+        .imsakiyah-container { background: white; padding: 15px; border-radius: 15px; border: 1px solid var(--gold); margin: 20px auto; max-width: 900px; text-align: center; }
+        .imsak-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        @media (min-width: 600px) { .imsak-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 900px) { .imsak-grid { grid-template-columns: repeat(6, 1fr); } }
+        
+        .imsak-item { padding: 10px; background: #f8f9fa; border-bottom: 3px solid var(--gold); border-radius: 8px; }
+        .imsak-item label { display: block; font-size: 10px; font-weight: bold; color: var(--gold); }
+        .imsak-item span { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+
+        /* Galeri */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 20px; }
+        .gallery-item { background: white; padding: 8px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; }
+        .gallery-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; }
+
+        /* Footer */
+        footer { background: #0a0a0a; color: white; padding: 30px 10px; text-align: center; font-size: 11px; margin-top: 50px; }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem !important; }
+            #digital-clock { font-size: 2.2rem !important; }
+            .main-content { margin-top: 160px; }
+            nav a { font-size: 8px; padding: 6px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="marquee-top">
+    <marquee scrollamount="5">PORTAL RESMI P4SK PUSAT • PERSATUAN PENGASUH PONDOK PESANTREN SALAFIYYAH KAFFAH</marquee>
+</div>
+
+<nav>
+    <a onclick="showPage('beranda')" id="nav-beranda" class="active">Beranda</a>
+    <a onclick="showPage('histori')" id="nav-histori">Histori</a>
+    <a onclick="showPage('dokumentasi')" id="nav-dokumentasi">Galeri</a>
+    <a onclick="showPage('platform')" id="nav-platform">Platform</a>
+    <a onclick="showPage('lokasi')" id="nav-lokasi">Lokasi</a>
+    <a onclick="showPage('kontak')" id="nav-kontak">Kontak</a>
+</nav>
+
+<div class="main-content">
+    
+    <section id="beranda" class="page-section active">
+        <div style="text-align: center;">
+            <img src="LOGO.JPG" style="width: 180px; max-width: 50%; margin-bottom: 15px;" alt="Logo P4SK">
+            <h1 style="font-family: 'Cinzel'; color: var(--primary); font-size: 2.2rem;">P4SK PUSAT</h1>
+            <p style="font-family: 'Cinzel'; color: var(--gold); letter-spacing: 3px; font-size: 0.8rem;">Salafiyah Kaffah</p>
+            
+            <div style="margin: 20px 0; padding: 15px; border: 2px solid var(--gold); border-radius: 15px; display: inline-block; background: white; width: 100%; max-width: 300px;">
+                <div id="digital-clock" style="font-family: 'Cinzel'; font-size: 2.5rem; font-weight: bold; color: var(--primary);">00:00:00</div>
+                <div id="digital-date" style="color: var(--gold); font-weight: bold; font-size: 0.9rem;">...</div>
+            </div>
+
+            <div class="imsakiyah-container">
+                <h3 style="color: var(--primary); font-family: 'Cinzel'; font-size: 1rem;">Jadwal Imsakiyah</h3>
+                <select id="city-select" onchange="fetchPrayerTimes()" style="padding: 10px; width: 100%; margin: 15px 0; border-radius: 8px; border: 1px solid var(--gold);">
+                    <option value="Magelang">Magelang</option>
+                    <option value="Wonosobo">Wonosobo</option>
+                    <option value="Temanggung">Temanggung</option>
+                    <option value="Kebumen">Kebumen</option>
+                    <option value="Purworejo">Purworejo</option>
+                </select>
+                <div class="imsak-grid">
+                    <div class="imsak-item"><label>IMSAK</label><span id="imsak">--:--</span></div>
+                    <div class="imsak-item"><label>SUBUH</label><span id="fajr">--:--</span></div>
+                    <div class="imsak-item"><label>DZUHUR</label><span id="dhuhr">--:--</span></div>
+                    <div class="imsak-item"><label>ASHAR</label><span id="asr">--:--</span></div>
+                    <div class="imsak-item"><label>MAGHRIB</label><span id="maghrib">--:--</span></div>
+                    <div class="imsak-item"><label>ISYA</label><span id="isha">--:--</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="histori" class="page-section">
+        <div class="glass-card">
+            <h2 style="text-align: center; font-family: 'Cinzel'; color: var(--primary); border-bottom: 2px solid var(--gold); padding-bottom: 15px; margin-bottom: 25px;">Sejarah Lengkap P4SK</h2>
+            <div style="font-family: 'Lora'; font-size: 1.1rem; line-height: 1.8; text-align: justify;">
+                <p><b>Sejarah Singkat P4SK (Persatuan Pengasuh Pon-Pes Se-Karisidenan Kedu) Menjadi Persatuan Pengasuh Pon-Pes Salafiyah Kaffah.</b></p><br>
+                <p>Pesantren menjadi benteng bagi NKRI. Dengan sering munculnya jenis aliran dan sering kurangnya koordinasi antar pesantren, maka diperlukan suatu solusi. Bahwa agama Islam adalah rahmat bagi seluruh alam, karena itu ajarannya selalu mendorong ummat untuk mewujudkan kemaslahatan dan kesejahteraan hidup didunia dan akhirat. Menyadari dalam kehidupan masyarakat selalu terjadi perubahan dan perkembangan sesuai dengan tuntutan dan kebutuhan hidup yang berkembang secara eskalatif, maka perlu menempatkan ajaran Islam sebagai sumber inspirasi dan motivasi bagi upaya pencapaian kemaslahatan dan kesejahteraan dimaksud.</p><br>
+                <p>Menyadari akan posisi lembaga Ulama' bagi surujuddunya dan mashobihul-akhiroh, maka dengan penuh hikmah dan kearifan Jumhurul Ulama' (Pengasuh Pondok pesantren) se-Eks Karesidenan Kedu yang terdiri antara lain beliau Bapak <b>KH. Chudlori Tegalrejo Magelang, Bapak KH. Alwi Magelang, Bapak KH. Muntaha Wonosobo, Bapak KH. Mandzur Temanggung, Bapak KH. Sururuddin Kebumen, Bapak KH. Nawawi Purworejo</b> dan lain-lain, pada tanggal 14-15 Syawal 1392 H muwaffiq tanggal 20-21 Nopembier 1972 M memprakarsai berdirinya Ukhuwatul Ma'ahidil Islamiyyah atau Persatuan Pengasuh Pondok Pesantren Salafiyah se-Karesidenan Kedu yang disingkat <b>P4SK</b>.</p><br>
+                <p>Setelah cukup maka oleh para Utama' generasi penerus (di bawah pimpinan rois <b>KH. Abdurrahman Chudlori</b>), P4SK ditingkatkan statusnya menjadi lembaga berbadan hukum dengan bentuk yayasan yaitu, Yayasan Persatuan Pengasuh pondok pesantren Salafiyah Kedu yang dikukuhkan dengan Akta Notaris Ny. Kunsri Haituti Nomor 4 tertanggal 4 Juni 1988. Dengan demikian eksistensi P4SK secara yuridis formal semakin kuat dan mantap.</p><br>
+                <p>Dalam perkembangan selanjutnya pada Al-Liqo'ul A'la kedua P4SK di Jawar, Wonosobo tanggal 3-14 Jumadal Akhiroh 1423 H muwaffiq tanggal 22 Agustus 2002 M, P4SK memandang perlu adanya revisi Anggaran Dasar yang sifatnya lebih pada penyesuaian kebutuhan internal dan eksternal. Huruf K yang semula berarti Kedu perlu ditinjau kembali untuk kemudian diganti dengan makna <b>Kaffah</b> agar nantinya lebih leluasa berkembang.</p><br>
+                <p>Hadir antara lain: Bapak KH. Alwi dari Magelang, Bapak KH. Muntaha dari Wonosobo, Bapak KH. Mandzur dari Temanggung, Bapak KH. Nawawi dari Purworejo serta Bapak KH. Sururuddin dari Kebumen, yang akhirnya di dalam pertemuan tersebut dapat mengambil 3 keputusan penting, yaitu: <b>1. Ukhuwah, 2. Kurikulum, 3. Perekonomian.</b></p><br>
+                <p style="text-align: center; font-style: italic;">Sekian dan terimakasih semoga bermanfaat...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dokumentasi" class="page-section">
+        <div class="glass-card">
+            <h2 style="text-align: center; font-family: 'Cinzel'; margin-bottom: 15px;">Galeri Dokumentasi</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="FOTO1.jpg" onerror="this.src='https://via.placeholder.com/200?text=FOTO+1'"><p style="font-size: 11px;">Kegiatan 1</p></div>
+                <div class="gallery-item"><img src="FOTO2.jpg" onerror="this.src='https://via.placeholder.com/200?text=FOTO+2'"><p style="font-size: 11px;">Kegiatan 2</p></div>
+                <div class="gallery-item"><img src="FOTO3.jpg" onerror="this.src='https://via.placeholder.com/200?text=FOTO+3'"><p style="font-size: 11px;">Kegiatan 3</p></div>
+                <div class="gallery-item"><img src="FOTO4.jpg" onerror="this.src='https://via.placeholder.com/200?text=FOTO+4'"><p style="font-size: 11px;">Kegiatan 4</p></div>
+                <a href="https://drive.google.com/drive/folders/1MtPPQYEZLmKDMz72O0M3UG-uxoPgPcFy" target="_blank" style="text-decoration:none">
+                    <div class="gallery-item" style="border: 1px dashed var(--gold); height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                        <span style="font-size: 30px;">📂</span><p style="font-weight: bold; font-size: 11px; color: var(--primary);">Buka Drive</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="platform" class="page-section">
+        <div class="glass-card" style="text-align: center;">
+            <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Media Sosial</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" style="background:#ff0000; color:white; padding:15px; border-radius:10px; text-decoration:none; font-weight:bold;">YOUTUBE</a>
+                <a href="#" style="background:#1877f2; color:white; padding:15px; border-radius:10px; text-decoration:none; font-weight:bold;">FACEBOOK</a>
+                <a href="#" style="background:#e4405f; color:white; padding:15px; border-radius:10px; text-decoration:none; font-weight:bold;">INSTAGRAM</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi" class="page-section">
+        <div class="glass-card">
+            <h2 style="text-align: center; font-family: 'Cinzel'; margin-bottom: 15px;">Lokasi Sekretariat</h2>
+            <p style="font-size: 0.9rem; text-align: center; margin-bottom: 15px;">Gedung Al-Ihsan, API Tegalrejo, Magelang.</p>
+            <div style="width: 100%; height: 300px; border-radius: 15px; overflow: hidden; border: 2px solid var(--gold);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15822.38324467362!2d110.2173!3d-7.4871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a8f3b!2sTegalrejo!5e0!3m2!1sid!2sid!4v14" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="page-section">
+        <div class="glass-card" style="background: var(--primary); color: white; text-align: center;">
+            <h2 style="font-family: 'Cinzel'; color: var(--gold);">HUBUNGI KAMI</h2>
+            <h1 style="font-size: 2rem; margin: 15px 0;">0813-2639-1972</h1>
+            <a href="https://wa.me/6281326391972" style="background: #25d366; padding: 12px 25px; color: white; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">WhatsApp Admin</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 P4SK PUSAT - Persatuan Pengasuh Pondok Pesantren Salafiyyah Kaffah</p>
+</footer>
+
+<script>
+    function showPage(id) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav a').forEach(n => n.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('nav-' + id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('digital-clock').textContent = now.toLocaleTimeString('id-ID');
+        document.getElementById('digital-date').textContent = now.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    }
+    setInterval(updateClock, 1000); updateClock();
+    async function fetchPrayerTimes() {
+        const city = document.getElementById('city-select').value;
+        try {
+            const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Indonesia&method=11`);
+            const data = await res.json();
+            const t = data.data.timings;
+            document.getElementById('imsak').textContent = t.Imsak;
+            document.getElementById('fajr').textContent = t.Fajr;
+            document.getElementById('dhuhr').textContent = t.Dhuhr;
+            document.getElementById('asr').textContent = t.Asr;
+            document.getElementById('maghrib').textContent = t.Maghrib;
+            document.getElementById('isha').textContent = t.Isha;
+        } catch(e) { console.log("API Error"); }
+    }
+    window.onload = fetchPrayerTimes;
+</script>
+</body>
+</html>
